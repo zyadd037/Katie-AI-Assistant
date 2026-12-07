@@ -1,5 +1,5 @@
 # this file is responsible for Making connection with Groq 
-
+import streamlit as st
 from groq import (Groq,APIConnectionError,AuthenticationError,RateLimitError)
 import os  # Environment variables
 from dotenv import load_dotenv  # dotenv is responsible for reading env file 
@@ -8,9 +8,18 @@ load_dotenv()
 
 api_key = os.getenv("GROQ_API_KEY")
 
+api_key = os.getenv("GROQ_API_KEY")
+
+if not api_key:
+    try:
+        api_key = st.secrets["GROQ_API_KEY"]
+    except (KeyError, FileNotFoundError):
+        api_key = None
+
 if not api_key:
     raise ValueError("Groq API Key not found!")
 
+    
 client = Groq(
     api_key=api_key,
     max_retries=3
